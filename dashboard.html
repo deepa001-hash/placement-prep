@@ -1,0 +1,12 @@
+<h1>Dashboard</h1>
+<p>Score: <span id="score"></span></p>
+<p>Streak: <span id="streak"></span></p>
+
+<script>
+fetch("/api/dashboard")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("score").innerText = data.score;
+    document.getElementById("streak").innerText = data.streak;
+});
+</script>

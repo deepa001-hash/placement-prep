@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Prep</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💼 Interview Preparation</h1>
+
+    {% for category, qs in questions.items() %}
+        <h2>{{ category }} Questions</h2>
+
+        <div class="card-container">
+            {% for q in qs %}
+                <div class="card">
+                    {{ q }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
